@@ -1,0 +1,18 @@
+services:
+
+  infinity_postgres:
+    container_name: infinity_postgres
+    image: postgres:13.3
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=infinity_db
+    ports:
+      - '5432:5432'
+
+
+  infinity_redis:
+    container_name: infinity_redis
+    image: redis/redis-stack:latest
+    ports:
+      - "6379:6379"
