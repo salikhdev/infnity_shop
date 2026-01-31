@@ -14,8 +14,6 @@ public class RedisService {
 
     private final String VERIFY_KEY = "verification:";
 
-
-    // VERIFICATION =======
     public void saveVerificationCode(String email, Long code) {
         redisTemplate.opsForValue().set(email, code.toString(), 3, TimeUnit.MINUTES);
     }

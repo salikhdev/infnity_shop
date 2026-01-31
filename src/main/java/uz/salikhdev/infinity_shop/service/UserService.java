@@ -4,11 +4,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import uz.salikhdev.infinity_shop.dto.request.UserLoginRequest;
 import uz.salikhdev.infinity_shop.dto.request.UserRegisterRequest;
+import uz.salikhdev.infinity_shop.dto.response.LoginResponse;
 import uz.salikhdev.infinity_shop.entity.User;
+import uz.salikhdev.infinity_shop.exceptions.NotFoundException;
 import uz.salikhdev.infinity_shop.repositroy.UserRepository;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 
@@ -21,6 +26,7 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final RedisService redisService;
     private final SenderService senderService;
+    private final JwtService jwtService;
     private final Random random;
 
     public void registerUser(UserRegisterRequest request) {
@@ -62,4 +68,29 @@ public class UserService {
         senderService.sendVerificationCode(email, code);
     }
 
+    public LoginResponse loginUser(UserLoginRequest request) {
+
+        User user = userRepository.findByEmail(request.email())
+                .orElseThrow(() -> new NotFoundException("User with email " + request.email() + " not found"));
+
+        if (!passwordEncoder.matches(request.password(), user.getPassword())) {
+            throw new RuntimeException("Invalid credentials");
+        }
+
+        if (!user.getStatus().equals(User.Status.ACTIVE)) {
+            throw new RuntimeException("User is not active");
+        }
+
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("role", user.getRole().name());
+        claims.put("id", user.getId().toString());
+
+        String token = jwtService.generateToken(claims, user);
+        long expTime = jwtService.getExpirationTime();
+
+        return LoginResponse.builder()
+                .token(token)
+                .expTime(expTime)
+                .build();
+    }
 }

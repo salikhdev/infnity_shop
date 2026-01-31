@@ -44,3 +44,8 @@ springdoc:
 
 sender:
   is_enable: false
+
+security:
+  jwt:
+    secret-key: dfiogcmpjewrugiuhfx83urxemhf98457hfxvtruyoirbfincusdjafhiu
+    expiration-time: 3600000000 # 1 day in milliseconds
