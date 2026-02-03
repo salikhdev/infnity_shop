@@ -25,7 +25,7 @@ public class JwtService {
     @Value("${security.jwt.expiration-time}")
     private long jwtExpiration;
 
-    // Extracting
+    // ========== EXTRACTING ========
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
@@ -48,7 +48,7 @@ public class JwtService {
                 .getBody();
     }
 
-    // Generating
+    //  =========== GENERATING ========
     public String generateToken(UserDetails userDetails) {
         return generateToken(new HashMap<>(), userDetails);
     }
@@ -77,7 +77,7 @@ public class JwtService {
     }
 
 
-    // Validates
+    // ======== VALIDATING ========
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
         final String email = extractUsername(token);

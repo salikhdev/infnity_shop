@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import uz.salikhdev.infinity_shop.dto.request.UserLoginRequest;
 import uz.salikhdev.infinity_shop.dto.request.UserRegisterRequest;
+import uz.salikhdev.infinity_shop.dto.request.VerifyCodeRequest;
 import uz.salikhdev.infinity_shop.dto.response.SuccessResponse;
 import uz.salikhdev.infinity_shop.service.UserService;
 
@@ -23,21 +24,32 @@ public class UserController {
 
     private final UserService userService;
 
-    @PostMapping("/register")
+    @PostMapping("/auth/register")
     public ResponseEntity<SuccessResponse> register(@RequestBody UserRegisterRequest request) {
         userService.registerUser(request);
         return SuccessResponse.created("User registered successfully");
     }
 
-    @PostMapping("/login")
+    @PostMapping("/auth/login")
     public ResponseEntity<?> login(@RequestBody UserLoginRequest request) {
         return ResponseEntity.ok(userService.loginUser(request));
+    }
+
+    @PostMapping("/auth/verify")
+    public ResponseEntity<SuccessResponse> verify(@RequestBody VerifyCodeRequest request) {
+        userService.verifyCode(request.email(), request.code());
+        return SuccessResponse.ok("User verified successfully");
+    }
+
+    @PostMapping("/auth/verify-resend-code")
+    public ResponseEntity<SuccessResponse> resendCode(@RequestBody String email) {
+        userService.resendVerifyCode(email);
+        return SuccessResponse.ok("Verification code resent successfully");
     }
 
     @GetMapping("/profile")
     public ResponseEntity<?> getProfile() {
         return ResponseEntity.ok(Map.of("profile", "data"));
     }
-
 
 }

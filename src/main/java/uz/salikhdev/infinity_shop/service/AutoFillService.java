@@ -4,7 +4,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import uz.salikhdev.infinity_shop.entity.User;
+import uz.salikhdev.infinity_shop.entity.user.User;
 import uz.salikhdev.infinity_shop.repositroy.UserRepository;
 
 import java.math.BigDecimal;

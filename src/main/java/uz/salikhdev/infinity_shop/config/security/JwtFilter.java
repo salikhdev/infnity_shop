@@ -14,7 +14,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 import tools.jackson.databind.ObjectMapper;
 import uz.salikhdev.infinity_shop.dto.response.ErrorResponse;
-import uz.salikhdev.infinity_shop.entity.User;
+import uz.salikhdev.infinity_shop.entity.user.User;
 import uz.salikhdev.infinity_shop.repositroy.UserRepository;
 import uz.salikhdev.infinity_shop.service.JwtService;
 
@@ -94,8 +94,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 || request.getServletPath().startsWith("/v3/api-docs")
                 || request.getServletPath().startsWith("/swagger-ui")
                 || request.getServletPath().equals("/swagger-ui.html")
-                || request.getServletPath().equals("/api/users/register")
-                || request.getServletPath().equals("/api/users/verify-code")
-                || request.getServletPath().equals("/api/users/login");
+                || request.getServletPath().contains("/api/users/auth")
+                || request.getServletPath().contains("/api/open/");
     }
 }

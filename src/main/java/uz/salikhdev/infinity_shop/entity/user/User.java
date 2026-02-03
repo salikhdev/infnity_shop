@@ -1,4 +1,4 @@
-package uz.salikhdev.infinity_shop.entity;
+package uz.salikhdev.infinity_shop.entity.user;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
