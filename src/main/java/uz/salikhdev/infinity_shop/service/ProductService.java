@@ -32,11 +32,8 @@ public class ProductService {
     }
 
     public List<ProductResponse> getAll() {
-
         Sort sort = Sort.by(Sort.Direction.DESC, "createdAt");
-
         List<Product> products = productRepository.findAll(sort);
-
         return productMapper.toResponse(products);
     }
     public void update(ProductCreateRequest request, Long id) {
@@ -51,4 +48,9 @@ public class ProductService {
         productRepository.deleteById(id);
     }
 
+    public ProductResponse getById(Long id) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Product not found with id: " + id));
+        return productMapper.toResponse(product);
+    }
 }

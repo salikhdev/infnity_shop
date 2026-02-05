@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import uz.salikhdev.infinity_shop.entity.product.Category;
 
-import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -15,6 +14,5 @@ public interface CategoryRepository extends JpaRepository<Category, Long>, JpaSp
 
     @Query("SELECT MAX(c.orderIndex) FROM category c")
     Optional<Integer> findMaxOrderIndex();
-
 
 }
