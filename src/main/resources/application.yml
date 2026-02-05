@@ -7,9 +7,9 @@ spring:
       port: 6379
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/infinity_db
+    url: jdbc:postgresql://localhost:5444/infinity_db
     username: user
-    password: password
+    password: admin1234
     driver-class-name: org.postgresql.Driver
 
   jpa:
