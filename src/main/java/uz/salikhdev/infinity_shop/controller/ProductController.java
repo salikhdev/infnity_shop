@@ -4,11 +4,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import uz.salikhdev.infinity_shop.dto.request.ProductCreateRequest;
 import uz.salikhdev.infinity_shop.dto.response.ProductResponse;
 import uz.salikhdev.infinity_shop.dto.response.SuccessResponse;
@@ -37,4 +33,17 @@ public class ProductController {
         return SuccessResponse.created("Prodcut created successfully");
     }
 
+    @PatchMapping("/products/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<SuccessResponse> updateProduct(@PathVariable Long id, @RequestBody ProductCreateRequest request) {
+        productService.update(request, id);
+        return SuccessResponse.created("Prodcut updated successfully");
+    }
+
+    @DeleteMapping("/products/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<SuccessResponse> deleteProduct(@PathVariable Long id) {
+        productService.delete(id);
+        return SuccessResponse.created("Prodcut deleted successfully");
+    }
 }

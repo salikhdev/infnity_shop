@@ -57,6 +57,23 @@ public class CategoryService {
         }
         categoryRepository.deleteById(id);
     }
+    public  CategoryResponse updateCategory(Long id, CategoryRequest request) {
+        categoryRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Category with id " + id + " not found"));
+        if (categoryRepository.existsByName(request.name())) {
+            throw new RuntimeException("Category with name " + request.name() + " already exists");
+
+
+        }
+        Category category = categoryMapper.toEntity(request);
+        Optional<Integer> optOrder = categoryRepository.findMaxOrderIndex();
+        if (optOrder.isPresent()) {
+            category.setOrderIndex(optOrder.get() + 1);
+
+        }
+        categoryRepository.save(category);
+        return categoryMapper.toResponse(category);
+    }
 
 
 }

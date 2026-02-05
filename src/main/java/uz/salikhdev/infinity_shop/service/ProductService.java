@@ -39,5 +39,16 @@ public class ProductService {
 
         return productMapper.toResponse(products);
     }
+    public void update(ProductCreateRequest request, Long id) {
+        productRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Product not found with id: " + id));
+
+        Product product = productMapper.toEntity(request);
+        productRepository.save(product);
+
+    }
+    public void delete(Long id) {
+        productRepository.deleteById(id);
+    }
 
 }

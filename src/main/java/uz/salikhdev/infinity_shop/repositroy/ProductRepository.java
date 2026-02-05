@@ -6,4 +6,5 @@ import uz.salikhdev.infinity_shop.entity.product.Product;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
+    Long id(Long id);
 }
